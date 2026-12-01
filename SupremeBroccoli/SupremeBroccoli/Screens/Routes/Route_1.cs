@@ -100,7 +100,7 @@ namespace SupremeBroccoli.Screens.Routes
             }
 
             RpgPlayer.PlayerOverworld.DetectCollision(mapBlockerLayer);
-            RpgPlayer.PlayerOverworld.Update(gameTime, mapTopLayer);
+            RpgPlayer.PlayerOverworld.Update(gameTime, mapTopLayer, mapBlockerLayer);
 
             //town_1_quest.Update(gameTime, RpgPlayer.PlayerOverworld);
             encounterZone.Update(gameTime);

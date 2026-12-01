@@ -101,6 +101,7 @@ namespace JairLib.QuestCore
                 CurrentQuest.MiddleObjective,
                 CurrentQuest.EndingObjective,
             ];
+            CurrentQuest.Load();
         }
         #endregion constructor and variables
 
@@ -112,11 +113,13 @@ namespace JairLib.QuestCore
             CurrentQuest.QuestComplete = false;
         }
 
-        public void DrawCurrentQuestObjective(SpriteBatch _spriteBatch, PlayerOverworld player)
+        public void DrawCurrentQuestObjective(SpriteBatch _spriteBatch, PlayerOverworld player, bool? _isCurrentQuest = null)
         {
-
-            if (RpgPlayer.CurrentQuest.QuestIdentifier == this.CurrentQuest.QuestIdentifier)
+            //we dont need to draw doubles, instead we will enable and disable 
+            if (IsCurrentQuestDuplicate(_isCurrentQuest))
                 return;
+
+            //if (CurrentQuest.SideObjectives != null)
             //    DrawSideObjectives(_spriteBatch, player);
 
             foreach (KeyObjective obj in CurrentQuest.KvpQuests.Values)
@@ -127,62 +130,36 @@ namespace JairLib.QuestCore
                 obj.Draw(_spriteBatch);
             }
 
-
-
-            //WasQuestCompletedGoodOrBad(_spriteBatch);
-
-            //foreach (var objective in objectives)
-            //{
-            //    if (objective == null)
-            //        return;
-
-            //    if (!objective.IsCompletedFlag)
-            //    {
-            //        //objective.Draw(_spriteBatch);
-            //        objective.texture = questAtlas[objective.textureValue];
-            //        //return;
-            //    }
-
-            //    if (objective.IsCompletedFlag)
-            //    {
-            //        objective.Draw(_spriteBatch);
-            //    }
-            //}
-
         }
 
-        private void WasQuestCompletedGoodOrBad(SpriteBatch _spriteBatch)
+        /// <summary>
+        /// this function will be a check for the quest system where the every quest will be gated here 
+        /// so that we dont have a duplicate quest on the screen. ex: we have Quest1, Quest2, Quest3. CurrentQuest is Quest 1.
+        /// to make it so that qwuest 1 isnt drawn twice or updates twice, we need to disable Quest1 while CurrentQuest is Quest1.
+        /// </summary>
+        /// <param name="_isCurrentQuest">only ever be present on CurrentQuest.Update or similar calls</param>
+        public bool IsCurrentQuestDuplicate (bool? _isCurrentQuest = null) 
         {
-            if (CurrentQuest.QuestComplete)
+            if (_isCurrentQuest.HasValue && _isCurrentQuest == true)
             {
-                if (CurrentQuest.SideObjectives[2].IsCompletedFlag)
-                    _spriteBatch.DrawString(Globals.font, "GameOver", new(Globals.MainCamera.Position.X + Globals.ViewportWidth / 2 - 32, Globals.MainCamera.Position.Y + Globals.ViewportHeight / 2 - 32), Color.White);
-                else
-                    _spriteBatch.DrawString(Globals.font, "GameOver", new(Globals.MainCamera.Position.X + Globals.ViewportWidth / 2 - 32, Globals.MainCamera.Position.Y + Globals.ViewportHeight / 2 - 32), Color.Red);
+                return false;
             }
-        }
-
-        private void DrawSideObjectives(SpriteBatch _spriteBatch, PlayerOverworld player)
-        {
-            foreach (var obj in CurrentQuest.SideObjectives)
+            else
             {
-                obj.DrawNoCheck(_spriteBatch, player);
-                obj.texture = Atlases.gameTilePrototypeAtlas[obj.textureValue];
+                //this finds the dupe quest. that 
+                if (RpgPlayer.CurrentQuest.QuestIdentifier.Equals(CurrentQuest.QuestIdentifier))
+                    return true;
+                else 
+                    return false;
             }
-        }
-        private void DrawKvpObjectives(SpriteBatch _spriteBatch, PlayerOverworld player)
-        {
-            foreach (var obj in CurrentQuest.KvpQuests.Values)
-            {
-                
-
-                obj.DrawNoCheck(_spriteBatch, player);
-                obj.texture = Atlases.gameTilePrototypeAtlas[obj.textureValue];
-            }
+            
         }
 
-        public void Update(GameTime gameTime, PlayerOverworld player)
+        public void Update(GameTime gameTime, PlayerOverworld player, bool? _isCurrentQuest = null)
         {
+            if (IsCurrentQuestDuplicate(_isCurrentQuest))
+                return;
+
             if (CurrentQuest.SideObjectives != null)
             {
                 HandleSideQuest(player);
@@ -197,16 +174,16 @@ namespace JairLib.QuestCore
                 }
             }
 
-            if (CurrentQuest.StartingObjective.IsCompletedFlag == true
-                && CurrentQuest.MiddleObjective.IsCompletedFlag == true
-                && CurrentQuest.EndingObjective.IsCompletedFlag == true)
-            {
-                CurrentQuest.QuestComplete = true;
-            }
+            //if (CurrentQuest.StartingObjective.IsCompletedFlag == true
+            //    && CurrentQuest.MiddleObjective.IsCompletedFlag == true
+            //    && CurrentQuest.EndingObjective.IsCompletedFlag == true)
+            //{
+            //    CurrentQuest.QuestComplete = true;
+            //}
 
-            IsSingleObjectiveComplete(player, CurrentQuest.StartingObjective);
-            IsSingleObjectiveComplete(player, CurrentQuest.MiddleObjective);
-            IsSingleObjectiveComplete(player, CurrentQuest.EndingObjective);
+            //IsSingleObjectiveComplete(player, CurrentQuest.StartingObjective);
+            //IsSingleObjectiveComplete(player, CurrentQuest.MiddleObjective);
+            //IsSingleObjectiveComplete(player, CurrentQuest.EndingObjective);
         }
 
         void HandleQuest(KeyObjective obj, PlayerOverworld player)

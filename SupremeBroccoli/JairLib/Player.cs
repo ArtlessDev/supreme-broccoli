@@ -77,7 +77,7 @@ public class BasePlayer : AnyObject, QuestCore.IStats
     {
         var origin = new Vector2(0, 0);
         var position = new Vector2(rectangle.X, rectangle.Y);
-        var scale = new Vector2(1f, 1f);
+        var scale = new Vector2(.5f, .5f);
         var rotation = altColor != null ? .5f : 0f;
         color = altColor ?? Color.White;
 
@@ -250,6 +250,7 @@ public class PlayerPlatformer : BasePlayer
 public class PlayerOverworld : BasePlayer
 {
     public int playerSpeed { get; set; }
+    public double adjustedSpeed { get; set; }
     public Rectangle Collider2d { get; set; }
     public PlayerOverworld()
     {
@@ -267,11 +268,13 @@ public class PlayerOverworld : BasePlayer
         color = Color.White;
         flipper = SpriteEffects.None;
         state = PlayerState.Waiting;
-        playerSpeed = 8;
+        playerSpeed = 420;
     }
-    public void Update(GameTime gameTime, MapBuilder mapBuilder)
+    public void Update(GameTime gameTime, MapBuilder mapBuilder, MapBuilder BlockerLayer)
     {
-        GridMovement(mapBuilder);
+        DetectCollision(BlockerLayer);
+        UpdateAdjustedSpeed(gameTime);
+        GridMovement(mapBuilder, gameTime);
         HandleWhatToDraw();
         CURRENT_SPRITE.Update(gameTime);
         CURRENT_SPRITE.Depth = Collider2d.Y / 10000f;
@@ -290,7 +293,12 @@ public class PlayerOverworld : BasePlayer
         return state;
     }
 
-    public void GridMovement(MapBuilder mapBuilder)
+    public void UpdateAdjustedSpeed(GameTime gameTime)
+    {
+        adjustedSpeed = playerSpeed * gameTime.ElapsedGameTime.TotalSeconds;
+    }
+
+    public void GridMovement(MapBuilder mapBuilder, GameTime gameTime)
     {
         var precheck = rectangle;
 
@@ -298,14 +306,14 @@ public class PlayerOverworld : BasePlayer
             return;
 
         int halfDaHeight = rectangle.Height / 2;
-        
+
         if (Globals.keyb.IsKeyDown(Keys.Left) || Globals.keyb.IsKeyDown(Keys.A))
         {
             playerDirection = Direction.Left;
             flipper = SpriteEffects.None;
             state = PlayerState.Walking;
 
-            Collider2d = new Rectangle(Collider2d.X - playerSpeed, Collider2d.Y, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+            Collider2d = new Rectangle(Collider2d.X - (int)adjustedSpeed, Collider2d.Y, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
             Position = new Vector2(Collider2d.X, Collider2d.Y);
 
             interactionBox = new Rectangle(rectangle.X - 64, rectangle.Y, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, RpgPlayer.PLAYER_TILESIZE_IN_WORLD);
@@ -316,7 +324,7 @@ public class PlayerOverworld : BasePlayer
             flipper = SpriteEffects.FlipHorizontally;
             state = PlayerState.Walking;
 
-            Collider2d = new Rectangle(Collider2d.X + playerSpeed, Collider2d.Y, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+            Collider2d = new Rectangle(Collider2d.X + (int)adjustedSpeed, Collider2d.Y, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
             Position = new Vector2(Collider2d.X, Collider2d.Y);
 
             interactionBox = new Rectangle(rectangle.X + 64, rectangle.Y, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, RpgPlayer.PLAYER_TILESIZE_IN_WORLD);
@@ -326,7 +334,7 @@ public class PlayerOverworld : BasePlayer
             playerDirection = Direction.Up;
             state = PlayerState.Walking;
 
-            Collider2d = new Rectangle(Collider2d.X, Collider2d.Y - playerSpeed, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+            Collider2d = new Rectangle(Collider2d.X, Collider2d.Y - (int)adjustedSpeed, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
             Position = new Vector2(Collider2d.X, Collider2d.Y);
 
             interactionBox = new Rectangle(rectangle.X, rectangle.Y-64, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, RpgPlayer.PLAYER_TILESIZE_IN_WORLD);
@@ -336,7 +344,7 @@ public class PlayerOverworld : BasePlayer
             playerDirection = Direction.Down;
             state = PlayerState.Walking;
 
-            Collider2d = new Rectangle(Collider2d.X, Collider2d.Y + playerSpeed, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+            Collider2d = new Rectangle(Collider2d.X, Collider2d.Y + (int)adjustedSpeed, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
             Position = new Vector2(Collider2d.X, Collider2d.Y);
 
             interactionBox = new Rectangle(rectangle.X, rectangle.Y + 64, RpgPlayer.PLAYER_TILESIZE_IN_WORLD, RpgPlayer.PLAYER_TILESIZE_IN_WORLD);
@@ -398,6 +406,7 @@ public class PlayerOverworld : BasePlayer
         if (_ko == null)
             return;
 
+
         if (Collider2d.Intersects(_ko.Collider2d))
         {
             int halfDaHeight = PLAYER_TILESIZE_IN_WORLD / 2;
@@ -405,19 +414,19 @@ public class PlayerOverworld : BasePlayer
             switch (playerDirection)
             {
                 case Direction.Left:
-                    Collider2d = new Rectangle(Collider2d.X + playerSpeed, Collider2d.Y, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+                    Collider2d = new Rectangle(Collider2d.X + (int)adjustedSpeed, Collider2d.Y, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
                     Position = new Vector2(Collider2d.X, Collider2d.Y);
                     return;
                 case Direction.Right:
-                    Collider2d = new Rectangle(Collider2d.X - playerSpeed, Collider2d.Y, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+                    Collider2d = new Rectangle(Collider2d.X - (int)adjustedSpeed, Collider2d.Y, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
                     Position = new Vector2(Collider2d.X, Collider2d.Y);
                     return;
                 case Direction.Up:
-                    Collider2d = new Rectangle(Collider2d.X, Collider2d.Y + playerSpeed, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+                    Collider2d = new Rectangle(Collider2d.X, Collider2d.Y + (int)adjustedSpeed, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
                     Position = new Vector2(Collider2d.X, Collider2d.Y + halfDaHeight);
                     return;
                 case Direction.Down:
-                    Collider2d = new Rectangle(Collider2d.X, Collider2d.Y - playerSpeed, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+                    Collider2d = new Rectangle(Collider2d.X, Collider2d.Y - (int)adjustedSpeed, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
                     Position = new Vector2(Collider2d.X, Collider2d.Y - halfDaHeight);
                     return;
             }
@@ -426,7 +435,6 @@ public class PlayerOverworld : BasePlayer
 
         }
     }
-
     public void DetectCollision(MapBuilder mapBuilder)
     {
         if (mapBuilder == null)
@@ -442,28 +450,28 @@ public class PlayerOverworld : BasePlayer
                 && space.csvValue == 6)
             {
                 int halfDaHeight = PLAYER_TILESIZE_IN_WORLD / 2;
-                
+
                 switch (playerDirection)
                 {
                     case Direction.Left:
-                        Collider2d = new Rectangle(Collider2d.X + playerSpeed, Collider2d.Y, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+                        Collider2d = new Rectangle(Collider2d.X + (int)adjustedSpeed, Collider2d.Y, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
                         Position = new Vector2(Collider2d.X, Collider2d.Y);
                         return;
                     case Direction.Right:
-                        Collider2d = new Rectangle(Collider2d.X - playerSpeed, Collider2d.Y, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+                        Collider2d = new Rectangle(Collider2d.X - (int)adjustedSpeed, Collider2d.Y, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
                         Position = new Vector2(Collider2d.X, Collider2d.Y);
                         return;
                     case Direction.Up:
-                        Collider2d = new Rectangle(Collider2d.X, Collider2d.Y + playerSpeed, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+                        Collider2d = new Rectangle(Collider2d.X, Collider2d.Y + (int)adjustedSpeed, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
                         Position = new Vector2(Collider2d.X, Collider2d.Y + halfDaHeight);
                         return;
                     case Direction.Down:
-                        Collider2d = new Rectangle(Collider2d.X, Collider2d.Y - playerSpeed, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
+                        Collider2d = new Rectangle(Collider2d.X, Collider2d.Y - (int)adjustedSpeed, PLAYER_TILESIZE_IN_WORLD, halfDaHeight);
                         Position = new Vector2(Collider2d.X, Collider2d.Y - halfDaHeight);
                         return;
                 }
 
-                rectangle = new Rectangle(Collider2d.X, Collider2d.Y-halfDaHeight, PLAYER_TILESIZE_IN_WORLD, PLAYER_TILESIZE_IN_WORLD);
+                rectangle = new Rectangle(Collider2d.X, Collider2d.Y - halfDaHeight, PLAYER_TILESIZE_IN_WORLD, PLAYER_TILESIZE_IN_WORLD);
 
             }
         }

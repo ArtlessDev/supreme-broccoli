@@ -38,7 +38,7 @@ namespace JairLib.Utility
             beastiary_tileset = Globals.GlobalContent.Load<Texture2D>("beastiary_tileset");
             tilesetAtlas = Texture2DAtlas.Create("playerTileMapPrototype", beastiary_tileset, Globals.TileSize, Globals.TileSize);
             playerTileset = Globals.GlobalContent.Load<Texture2D>("OverworldTextures/player");
-            playerAtlas = Texture2DAtlas.Create("playerAtlas", playerTileset, Globals.TileSize, Globals.TileSize);
+            playerAtlas = Texture2DAtlas.Create("playerAtlas", playerTileset, 256, 256);//Globals.TileSize, Globals.TileSize);
 
             npcBatchOneSet = Globals.GlobalContent.Load<Texture2D>("OverworldTextures/npcBatchOne");
             npcBatchOneAtlas = Texture2DAtlas.Create("npcAtlas", npcBatchOneSet, Globals.TileSize, Globals.TileSize);

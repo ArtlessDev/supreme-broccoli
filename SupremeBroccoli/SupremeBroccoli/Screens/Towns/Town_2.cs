@@ -88,7 +88,7 @@ namespace SupremeBroccoli.Screens.Towns
             Game.CameraZoom();
 
             RpgPlayer.PlayerOverworld.DetectCollision(mapBlockerLayer);
-            RpgPlayer.PlayerOverworld.Update(gameTime, mapTopLayer);
+            RpgPlayer.PlayerOverworld.Update(gameTime, mapTopLayer, mapBlockerLayer);
             //town_1_quest.Update(gameTime, RpgPlayer.PlayerOverworld);
 
             //town_1_gui.update(gameTime);

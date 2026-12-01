@@ -61,7 +61,7 @@ namespace SupremeBroccoli.Screens
         public override void Update(GameTime gameTime)
         {
 
-            playerOverworld.Update(gameTime, Globals.map);
+            ///playerOverworld.Update(gameTime, Globals.map);
 
             //Globals.CamMove(playerOverworld.rectangle);
 

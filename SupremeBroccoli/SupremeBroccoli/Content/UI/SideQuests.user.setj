@@ -4,8 +4,6 @@
       "Screens",
       "Screens/CombatScreen",
       "Screens/DialogueScreen",
-      "Screens/DialogueScreen/NineSliceInstance1",
-      "Screens/DialogueScreen/NineSliceInstance1/SpeakerNamePlate",
       "Screens/QuestBoard",
       "Screens/QuestBoard/BoardTitle",
       "Screens/TitleScreen",
@@ -14,6 +12,7 @@
       "Components/Elements",
       "Components/ccEnemyContainer",
       "Components/NameplateComponent",
+      "Components/NameplateComponent/NineSliceInstance",
       "Components/QuestOnBoard",
       "Components/Styles"
     ]

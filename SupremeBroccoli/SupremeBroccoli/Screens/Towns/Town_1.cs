@@ -38,16 +38,17 @@ namespace SupremeBroccoli.Screens.Towns
         {
             base.LoadContent();
             Globals.Load();
+            Globals.MainCamera = new OrthographicCamera(Game._graphics.GraphicsDevice);
 
             //non-work-pc
-            //mapBlockerLayer = new MapBuilder(ConfigStrings.town_1_blocker, 32, 32);
-            //mapBottomLayer = new MapBuilder(ConfigStrings.town_1_bottom, 32, 32);
-            //mapTopLayer = new MapBuilder(ConfigStrings.town_1_top, 32, 32);
+            mapBlockerLayer = new MapBuilder(ConfigStrings.town_1_blocker, 32, 32);
+            mapBottomLayer = new MapBuilder(ConfigStrings.town_1_bottom, 32, 32);
+            mapTopLayer = new MapBuilder(ConfigStrings.town_1_top, 32, 32);
 
             //work pc
-            mapBlockerLayer = new MapBuilder(@"C:\Code\MonogameStudy\supreme-broccoli\SupremeBroccoli\SupremeBroccoli\Content\tilemaps\town_1\worldMap_town_1_blocker_layer.csv", 32, 32);
-            mapBottomLayer = new MapBuilder(@"C:\Code\MonogameStudy\supreme-broccoli\SupremeBroccoli\SupremeBroccoli\Content\tilemaps\town_1\worldMap_town_1_bottom_layer.csv", 32, 32);
-            mapTopLayer = new MapBuilder(@"C:\Code\MonogameStudy\supreme-broccoli\SupremeBroccoli\SupremeBroccoli\Content\tilemaps\town_1\worldMap_town_1_top_layer.csv", 32, 32);
+            //mapBlockerLayer = new MapBuilder(@"C:\Code\MonogameStudy\supreme-broccoli\SupremeBroccoli\SupremeBroccoli\Content\tilemaps\town_1\worldMap_town_1_blocker_layer.csv", 32, 32);
+            //mapBottomLayer = new MapBuilder(@"C:\Code\MonogameStudy\supreme-broccoli\SupremeBroccoli\SupremeBroccoli\Content\tilemaps\town_1\worldMap_town_1_bottom_layer.csv", 32, 32);
+            //mapTopLayer = new MapBuilder(@"C:\Code\MonogameStudy\supreme-broccoli\SupremeBroccoli\SupremeBroccoli\Content\tilemaps\town_1\worldMap_town_1_top_layer.csv", 32, 32);
 
             ///THESE ARE OLD NOTES, RETAINING FOR REFERENCE
             ///need to add functionality to the buttons
@@ -141,12 +142,13 @@ namespace SupremeBroccoli.Screens.Towns
         {
             Globals.Update(gameTime);
             Game.CameraZoom();
-            RpgPlayer.PlayerOverworld.DetectCollision(mapBlockerLayer);
+            //RpgPlayer.PlayerOverworld.Update(gameTime, mapTopLayer, mapBlockerLayer);
+            //RpgPlayer.PlayerOverworld.DetectCollision(mapBlockerLayer);
             foreach(KeyObjective ko in RpgPlayer.CurrentQuest.KvpQuests.Values)
             {
                 RpgPlayer.PlayerOverworld.DetectCollisionWithNPC(ko);
             }
-            RpgPlayer.PlayerOverworld.Update(gameTime, mapTopLayer);
+            RpgPlayer.PlayerOverworld.Update(gameTime, mapTopLayer, mapBlockerLayer);
             mapBottomLayer.Update(gameTime, MapLayer.Background);
             mapTopLayer.Update(gameTime, MapLayer.Foreground);
 
@@ -167,6 +169,9 @@ namespace SupremeBroccoli.Screens.Towns
                 if (t.rectangle.Intersects(RpgPlayer.PlayerOverworld.interactionBox) && dialogueScreen.IsEnabled)
                     t.CurrentAnimation.Update(gameTime);
             }
+
+            town_1_quest.Update(gameTime, RpgPlayer.PlayerOverworld);
+            town_1_quest_2.Update(gameTime, RpgPlayer.PlayerOverworld);
 
             GoToRoute_1();
 
