@@ -14,6 +14,7 @@ namespace JairLib.QuestCore
         public string Text { get; set; }
         public DialogResponse[] Responses { get; set; }
         public int DialogIndex { get; set; }
+        public string? QuestItem { get; set; }
     }
     public class DialogResponse()
     {
