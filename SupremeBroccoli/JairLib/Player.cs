@@ -73,7 +73,7 @@ public class BasePlayer : AnyObject, QuestCore.IStats
         CURRENT_SPRITE = _walkDown;
     }
     //proving an alt color will allow for shadows. needs tweaking for polish
-    public void Draw(SpriteBatch spriteBatch, Color? altColor = null)
+    public void Draw(SpriteBatch spriteBatch,  Color? altColor = null)
     {
         var origin = new Vector2(0, 0);
         var position = new Vector2(rectangle.X, rectangle.Y);

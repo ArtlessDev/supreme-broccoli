@@ -120,6 +120,10 @@ namespace JairLib.TileGenerators
                 {
                     space.CustomLayerDepth = .005f;
                 }
+                else if (mapLayer == MapLayer.Foreground)
+                {
+                    space.CustomLayerDepth = .995f;
+                }
                 else
                 {
                     space.CustomLayerDepth = space.rectangle.Y / 10000f;
