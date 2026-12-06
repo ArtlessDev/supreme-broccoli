@@ -2,11 +2,17 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using MonoGame.Extended.Content.Pipeline.Json;
 using MonoGame.Extended.Graphics;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 
 namespace JairLib.QuestCore
 {
+    /// <summary>
+    /// essentially NPCs but not limited to characters lol
+    /// </summary>
     public class KeyObjective : AnyObject
     {
         #region constuctor and variables
@@ -27,6 +33,8 @@ namespace JairLib.QuestCore
         public string objectiveTitle { get; set; }
         public string objectiveDescription { get; set; }
         public List<string> objectiveDialogue { get; set; }
+        public DialogPrompt[] Dialog { get; set; }
+
         public string identifier { get; set; }
         private int _x, _width;
         private int _y, _height;

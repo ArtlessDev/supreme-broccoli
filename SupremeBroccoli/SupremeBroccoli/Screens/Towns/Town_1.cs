@@ -194,7 +194,7 @@ namespace SupremeBroccoli.Screens.Towns
                 dialogueScreen.IsEnabled = true;
                 dialogueScreen.IsFocused = true;
                 dialogueScreen.NameplateComponentInstance.SpeakerNamePlate.Text = _ko.identifier;
-                dialogueScreen.DialogueBox.Show(_ko.objectiveDescription); // this needss to be replaced with the list of dialogue in the json file
+                dialogueScreen.DialogueBox.Show(_ko.Dialog[0].Text); // this needss to be replaced with the list of dialogue in the json file
                 dialogueScreen.AddToRoot();
             }
             else

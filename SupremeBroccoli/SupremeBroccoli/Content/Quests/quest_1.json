@@ -14,7 +14,24 @@
       "textureAtlasId": 0,
       "IsCompletedFlag": false,
       "IsMainQuest": false,
-      "IsAutoTrigger": false
+      "IsAutoTrigger": false,
+      "Dialog": [
+        {
+          "Text": "help! i lost my friends and i need help finding them",
+          "Responses": [
+            {
+              "Text": "ok, i will help you find your friends",
+              "NextDialogIndex": 1
+            },
+            {
+              "Text": "no, i dont want to help you",
+              "NextDialog": 2
+            }
+          ],
+          "DialogIndex": 0
+        }
+      ]
+      }
     },
     "A": {
       "objectiveTitle": "Getting the Trash",
@@ -60,4 +77,3 @@
       "IsAutoTrigger": false
     }
   }
-}
