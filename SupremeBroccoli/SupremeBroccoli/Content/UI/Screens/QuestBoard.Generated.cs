@@ -1,24 +1,29 @@
 //Code for QuestBoard
+using Gum;
 using Gum.Converters;
 using Gum.DataTypes;
+using Gum.GueDeriving;
 using Gum.Managers;
 using Gum.Wireframe;
 using GumRuntime;
-using MonoGameGum;
-using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 using SupremeBroccoli.Components.Controls;
 using System.Linq;
 namespace SupremeBroccoli.Screens;
+[global::Gum.DataTypes.GumElement("QuestBoard")]
 partial class QuestBoard : global::Gum.Forms.Controls.FrameworkElement
 {
+    #if UNITY_5_3_OR_NEWER && !GUM_NO_UNITY_ENGINE
+    [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+    #else
     [System.Runtime.CompilerServices.ModuleInitializer]
+    #endif
     public static void RegisterRuntimeType()
     {
         var template = new global::Gum.Forms.VisualTemplate((vm, createForms) =>
         {
-            var visual = new global::MonoGameGum.GueDeriving.ContainerRuntime();
-            var element = ObjectFinder.Self.GetElementSave("QuestBoard") ?? throw new System.InvalidOperationException("Could not find an element named QuestBoard - did you forget to load a Gum project?");
+            var visual = new global::Gum.GueDeriving.ContainerRuntime();
+            var element = ObjectFinder.Self.GetRequiredElementSave("QuestBoard");
             element.SetGraphicalUiElement(visual, RenderingLibrary.SystemManagers.Default);
             if(createForms) visual.FormsControlAsObject = new QuestBoard(visual);
             visual.Width = 0;
@@ -37,11 +42,10 @@ partial class QuestBoard : global::Gum.Forms.Controls.FrameworkElement
     public NineSliceRuntime NineSliceInstance { get; protected set; }
     public TextRuntime BoardTitle { get; protected set; }
     public StackPanel StackPanel { get; protected set; }
-    public TextRuntime SpeakerNamePlate1 { get; protected set; }
 
     public QuestBoard(InteractiveGue visual) : base(visual)
     {
-        InitializeInstances();
+        InitializeInstancesFromVisual();
         CustomInitialize();
     }
     public QuestBoard() : base(new ContainerRuntime())
@@ -56,84 +60,69 @@ partial class QuestBoard : global::Gum.Forms.Controls.FrameworkElement
     }
     protected virtual void InitializeInstances()
     {
-        NineSliceInstance = new global::MonoGameGum.GueDeriving.NineSliceRuntime();
+        NineSliceInstance = new global::Gum.GueDeriving.NineSliceRuntime();
         NineSliceInstance.ElementSave = ObjectFinder.Self.GetStandardElement("NineSlice");
         if (NineSliceInstance.ElementSave != null) NineSliceInstance.AddStatesAndCategoriesRecursivelyToGue(NineSliceInstance.ElementSave);
         if (NineSliceInstance.ElementSave != null) NineSliceInstance.SetInitialState();
         NineSliceInstance.Name = "NineSliceInstance";
-        BoardTitle = new global::MonoGameGum.GueDeriving.TextRuntime();
+        BoardTitle = new global::Gum.GueDeriving.TextRuntime();
         BoardTitle.ElementSave = ObjectFinder.Self.GetStandardElement("Text");
         if (BoardTitle.ElementSave != null) BoardTitle.AddStatesAndCategoriesRecursivelyToGue(BoardTitle.ElementSave);
         if (BoardTitle.ElementSave != null) BoardTitle.SetInitialState();
         BoardTitle.Name = "BoardTitle";
         StackPanel = new SupremeBroccoli.Components.Controls.StackPanel();
         StackPanel.Name = "StackPanel";
-        SpeakerNamePlate1 = new global::MonoGameGum.GueDeriving.TextRuntime();
-        SpeakerNamePlate1.ElementSave = ObjectFinder.Self.GetStandardElement("Text");
-        if (SpeakerNamePlate1.ElementSave != null) SpeakerNamePlate1.AddStatesAndCategoriesRecursivelyToGue(SpeakerNamePlate1.ElementSave);
-        if (SpeakerNamePlate1.ElementSave != null) SpeakerNamePlate1.SetInitialState();
-        SpeakerNamePlate1.Name = "SpeakerNamePlate1";
-        base.RefreshInternalVisualReferences();
+    }
+    protected virtual void InitializeInstancesFromVisual()
+    {
+        NineSliceInstance = this.Visual?.GetGraphicalUiElementByName("NineSliceInstance") as global::Gum.GueDeriving.NineSliceRuntime;
+        BoardTitle = this.Visual?.GetGraphicalUiElementByName("BoardTitle") as global::Gum.GueDeriving.TextRuntime;
+        StackPanel = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<StackPanel>(this.Visual,"StackPanel");
     }
     protected virtual void AssignParents()
     {
         this.AddChild(NineSliceInstance);
         this.AddChild(BoardTitle);
         this.AddChild(StackPanel);
-        this.AddChild(SpeakerNamePlate1);
     }
-    private void ApplyDefaultVariables()
+    protected virtual void ApplyDefaultVariables()
     {
         this.Visual.Width = 0f;
         this.Visual.WidthUnits = global::Gum.DataTypes.DimensionUnitType.RelativeToParent;
         this.Visual.Height = 0f;
         this.Visual.HeightUnits = global::Gum.DataTypes.DimensionUnitType.RelativeToParent;
-        this.NineSliceInstance.Height = 90f;
+        this.NineSliceInstance.Height = 80f;
         this.NineSliceInstance.HeightUnits = global::Gum.DataTypes.DimensionUnitType.PercentageOfParent;
         this.NineSliceInstance.IsTilingMiddleSections = true;
         this.NineSliceInstance.SourceFileName = @"KenneyAssets\panel_brown.png";
-        this.NineSliceInstance.Width = 90f;
+        this.NineSliceInstance.Width = 80f;
         this.NineSliceInstance.WidthUnits = global::Gum.DataTypes.DimensionUnitType.PercentageOfParent;
-        this.NineSliceInstance.X = 5f;
+        this.NineSliceInstance.X = 10f;
         this.NineSliceInstance.XUnits = global::Gum.Converters.GeneralUnitType.Percentage;
-        this.NineSliceInstance.Y = 5f;
+        this.NineSliceInstance.Y = 10f;
         this.NineSliceInstance.YUnits = global::Gum.Converters.GeneralUnitType.Percentage;
 
         this.BoardTitle.Font = @"C:\Code\supreme-broccoli\SupremeBroccoli\SupremeBroccoli\Content\Fonts\KGShadowOfTheDay.ttf";
         this.BoardTitle.FontSize = 36;
-        ((TextRuntime)this.BoardTitle).HorizontalAlignment = global::RenderingLibrary.Graphics.HorizontalAlignment.Left;
+        this.BoardTitle.Height = 100f;
+        ((TextRuntime)this.BoardTitle).HorizontalAlignment = global::RenderingLibrary.Graphics.HorizontalAlignment.Center;
         this.BoardTitle.Text = @"Quest Board";
+        ((TextRuntime)this.BoardTitle).VerticalAlignment = global::RenderingLibrary.Graphics.VerticalAlignment.Center;
         this.BoardTitle.Width = 244f;
-        this.BoardTitle.X = 10f;
-        this.BoardTitle.XOrigin = global::RenderingLibrary.Graphics.HorizontalAlignment.Left;
+        this.BoardTitle.X = 50f;
+        this.BoardTitle.XOrigin = global::RenderingLibrary.Graphics.HorizontalAlignment.Center;
         this.BoardTitle.XUnits = global::Gum.Converters.GeneralUnitType.Percentage;
         this.BoardTitle.Y = 10f;
         this.BoardTitle.YUnits = global::Gum.Converters.GeneralUnitType.Percentage;
 
-        this.StackPanel.Visual.Height = 70f;
+        this.StackPanel.Visual.Height = 60f;
         this.StackPanel.Visual.HeightUnits = global::Gum.DataTypes.DimensionUnitType.PercentageOfParent;
-        this.StackPanel.Visual.Width = 80f;
+        this.StackPanel.Visual.Width = 70f;
         this.StackPanel.Visual.WidthUnits = global::Gum.DataTypes.DimensionUnitType.PercentageOfParent;
-        this.StackPanel.Visual.X = 10f;
+        this.StackPanel.Visual.X = 15f;
         this.StackPanel.Visual.XUnits = global::Gum.Converters.GeneralUnitType.Percentage;
         this.StackPanel.Visual.Y = 20f;
         this.StackPanel.Visual.YUnits = global::Gum.Converters.GeneralUnitType.Percentage;
-
-        this.SpeakerNamePlate1.YUnits = global::Gum.Converters.GeneralUnitType.Percentage;
-        this.SpeakerNamePlate1.YOrigin = global::RenderingLibrary.Graphics.VerticalAlignment.Top;
-        this.SpeakerNamePlate1.Y = 0f;
-        this.SpeakerNamePlate1.XUnits = global::Gum.Converters.GeneralUnitType.Percentage;
-        this.SpeakerNamePlate1.X = 0f;
-        this.SpeakerNamePlate1.WidthUnits = global::Gum.DataTypes.DimensionUnitType.PercentageOfParent;
-        ((TextRuntime)this.SpeakerNamePlate1).VerticalAlignment = global::RenderingLibrary.Graphics.VerticalAlignment.Center;
-        this.SpeakerNamePlate1.UseCustomFont = false;
-        this.SpeakerNamePlate1.TextOverflowVerticalMode = global::RenderingLibrary.Graphics.TextOverflowVerticalMode.SpillOver;
-        ((TextRuntime)this.SpeakerNamePlate1).TextOverflowHorizontalMode = global::RenderingLibrary.Graphics.TextOverflowHorizontalMode.EllipsisLetter;
-        this.SpeakerNamePlate1.Text = @"holy mother of the ghosts ghouls and goblins";
-        ((TextRuntime)this.SpeakerNamePlate1).HorizontalAlignment = global::RenderingLibrary.Graphics.HorizontalAlignment.Center;
-        this.SpeakerNamePlate1.HeightUnits = global::Gum.DataTypes.DimensionUnitType.PercentageOfParent;
-        this.SpeakerNamePlate1.Height = 100f;
-        this.SpeakerNamePlate1.Font = @"C:\Code\supreme-broccoli\SupremeBroccoli\SupremeBroccoli\Content\Fonts\KGShadowOfTheDay.ttf";
 
     }
     partial void CustomInitialize();
