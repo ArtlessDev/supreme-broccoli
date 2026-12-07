@@ -118,7 +118,7 @@ namespace SupremeBroccoli.Screens.Towns
             Game.CameraZoom();
             Game._spriteBatch.Begin(sortMode: SpriteSortMode.FrontToBack, transformMatrix: Globals.MainCamera.GetViewMatrix(), samplerState: SamplerState.PointClamp);
 
-            mapBottomLayer.DrawMapFromList(Game._spriteBatch);
+            //mapBottomLayer.DrawMapFromList(Game._spriteBatch);
             mapTopLayer.DrawMapFromList(Game._spriteBatch);
 
             foreach (KeyObjective ko in RpgPlayer.CurrentQuest.KvpQuests.Values)
@@ -129,6 +129,9 @@ namespace SupremeBroccoli.Screens.Towns
             town_1_quest.DrawCurrentQuestObjective(Game._spriteBatch, RpgPlayer.PlayerOverworld);
             town_1_quest_2.DrawCurrentQuestObjective(Game._spriteBatch, RpgPlayer.PlayerOverworld);
 
+            if (stupidFlag)
+                Game._spriteBatch.DrawString(Globals.font, stupidstring, Vector2.One, Color.White);
+
             QuestBoardObjectInstance.Draw(Game._spriteBatch);
             //player shadow
             //RpgPlayer.PlayerOverworld.Draw(Game._spriteBatch, Color.Black);
@@ -137,7 +140,8 @@ namespace SupremeBroccoli.Screens.Towns
             Game._spriteBatch.End();
             Game.GumUI.Draw();
         }
-
+        bool stupidFlag = false;
+        string stupidstring = "nothin";
         public override void Update(GameTime gameTime)
         {
             Globals.Update(gameTime);
@@ -161,11 +165,23 @@ namespace SupremeBroccoli.Screens.Towns
             {
                 t.AssignNpcState(town_1_gui);
                 t.Update(gameTime, RpgPlayer.PlayerOverworld);
+                var currDialogIndex = t.CurrentDialogIndex;
 
                 if (t.isPlayerInteracting())
                 {
                     OpenGumUI( t, gameTime);
                 }
+
+                if (t.Dialog[currDialogIndex].Responses != null)
+                {
+                    stupidFlag = true;
+                    stupidstring = t.Dialog[currDialogIndex].ResponsesAsString(stupidstring);
+                }
+                else
+                {
+                    stupidFlag = false;
+                }
+
                 if (t.rectangle.Intersects(RpgPlayer.PlayerOverworld.interactionBox) && dialogueScreen.IsEnabled)
                     t.CurrentAnimation.Update(gameTime);
             }
@@ -183,7 +199,7 @@ namespace SupremeBroccoli.Screens.Towns
         public void OpenGumUI(KeyObjective _ko, GameTime gameTime)
         {
             var playerctx = RpgPlayer.PlayerOverworld;
-
+            
             if (!_ko.isPlayerInteracting())
                 return;
 
@@ -194,7 +210,7 @@ namespace SupremeBroccoli.Screens.Towns
                 dialogueScreen.IsEnabled = true;
                 dialogueScreen.IsFocused = true;
                 dialogueScreen.NameplateComponentInstance.SpeakerNamePlate.Text = _ko.identifier;
-                dialogueScreen.DialogueBox.Show(_ko.Dialog[0].Text); // this needss to be replaced with the list of dialogue in the json file
+                dialogueScreen.DialogueBox.Show(_ko.Dialog[_ko.CurrentDialogIndex].Text); // this needss to be replaced with the list of dialogue in the json file
                 dialogueScreen.AddToRoot();
             }
             else

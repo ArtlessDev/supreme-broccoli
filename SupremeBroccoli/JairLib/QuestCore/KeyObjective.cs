@@ -34,7 +34,7 @@ namespace JairLib.QuestCore
         public string objectiveDescription { get; set; }
         public List<string> objectiveDialogue { get; set; }
         public DialogPrompt[] Dialog { get; set; }
-
+        public int CurrentDialogIndex { get; set; }
         public string identifier { get; set; }
         private int _x, _width;
         private int _y, _height;
@@ -70,7 +70,10 @@ namespace JairLib.QuestCore
         public QuestList PrerequisiteObjective { get; set; }
         Direction direction { get; set; }
         #endregion constructor and variables
-
+        public void SetDialogIndex(int _newindex)
+        {
+            CurrentDialogIndex = _newindex;
+        }
         public void Update(GameTime gameTime, PlayerOverworld player)
         {
             //shoutout dean ritter, using a dictionary makes this possible in the easiest way

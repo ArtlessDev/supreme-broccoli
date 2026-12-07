@@ -1,0 +1,7 @@
+
+dialog reads only from the 1st in array
+
+-> show responses
+-> allow player to select from multiple responses
+	THEN response.NextId will become the keyobjective.currentindex 
+-> 

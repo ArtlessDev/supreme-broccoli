@@ -15,6 +15,7 @@
       "IsCompletedFlag": false,
       "IsMainQuest": false,
       "IsAutoTrigger": false,
+      "CurrentDialogIndex": 0,
       "Dialog": [
         {
           "Text": "help! i lost my friends and i need help finding them",
@@ -29,6 +30,14 @@
             }
           ],
           "DialogIndex": 0
+        },
+        {
+          "Text": "thank you so much! i really appreciate it",
+          "DialogIndex": 1
+        },
+        {
+          "Text": "aw man, and here i thought you were a hero",
+          "DialogIndex": 2
         }
       ]
       }
