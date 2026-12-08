@@ -1,6 +1,8 @@
 ﻿using Gum.Forms.Controls;
 using JairLib;
 using JairLib.QuestCore;
+using Microsoft.Xna.Framework;
+using SupremeBroccoli.Components;
 using SupremeBroccoli.Components.Controls;
 using SupremeBroccoli.Screens;
 using System;
@@ -44,6 +46,48 @@ namespace SupremeBroccoli.Core
             else if (!dialogueScreen.IsEnabled && RpgPlayer.PlayerOverworld.state != PlayerState.Walking)
                 return PlayerState.Waiting;
             return RpgPlayer.PlayerOverworld.state;
+        }
+
+        internal static DialogueScreen OpenGumUI(KeyObjective _ko, DialogueScreen dialogueScreen)
+        {
+            var playerctx = RpgPlayer.PlayerOverworld;
+
+            if (!_ko.isPlayerInteracting())
+                return dialogueScreen;
+            //playerctx.interactWithBox();
+
+            if (!dialogueScreen.IsEnabled)
+            {
+                dialogueScreen.IsEnabled = true;
+                dialogueScreen.IsFocused = true;
+                dialogueScreen.NameplateComponentInstance.SpeakerNamePlate.Text = _ko.identifier;
+                dialogueScreen.DialogueBox.Show(_ko.Dialog[_ko.CurrentDialogIndex].Text); // this needss to be replaced with the list of dialogue in the json file
+                dialogueScreen.AddToRoot();
+            }
+            else
+            {
+
+                dialogueScreen.IsFocused = false;
+                dialogueScreen.IsEnabled = false;
+                dialogueScreen.ResponseInstance.StackPanel = new();
+                dialogueScreen.DialogueBox.Close();
+                dialogueScreen.RemoveFromRoot();
+            }
+
+            return dialogueScreen;
+        }
+
+        internal static void AcceptQuestButtonFunctionality(QuestOnBoard qob, QuestSystem quest)
+        {
+            var tempQuest = RpgPlayer.CurrentQuest;
+            RpgPlayer.CurrentQuest = quest.CurrentQuest;
+            RpgPlayer.CurrentQuest.questAtlas = tempQuest.questAtlas;
+            foreach (var ko in RpgPlayer.CurrentQuest.KvpQuests)
+            {
+                ko.Value.Animations = ko.Value.LoadAnimations();
+            }
+            qob.AcceptQuestButton.IsEnabled = false;
+            qob.RejectQuestButton.IsEnabled = true;
         }
     }
 }
