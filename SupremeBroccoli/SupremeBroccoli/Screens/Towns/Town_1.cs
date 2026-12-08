@@ -202,6 +202,7 @@ namespace SupremeBroccoli.Screens.Towns
             GoToRoute_1();
 
             Game.GumUI.Update(gameTime);
+            RpgPlayer.PlayerOverworld.SetState(AddtGlobals.ResetStateViaScreen(dialogueScreen));
             Globals.MainCamera.LookAt(RpgPlayer.PlayerOverworld.rectangle.Center.ToVector2());
             Globals.LockEKey = false;
         }
@@ -230,7 +231,6 @@ namespace SupremeBroccoli.Screens.Towns
                 dialogueScreen.ResponseInstance.StackPanel = new();
                 dialogueScreen.DialogueBox.Close();
                 dialogueScreen.RemoveFromRoot();
-
             }
 
             return;

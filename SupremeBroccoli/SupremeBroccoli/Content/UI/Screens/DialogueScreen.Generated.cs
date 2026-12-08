@@ -40,9 +40,9 @@ partial class DialogueScreen : global::Gum.Forms.Controls.FrameworkElement
             return gue;
         });
     }
-    public DialogBox DialogueBox { get; protected set; }
-    public NameplateComponent NameplateComponentInstance { get; protected set; }
-    public Response ResponseInstance { get; protected set; }
+    public DialogBox DialogueBox { get; set; }
+    public NameplateComponent NameplateComponentInstance { get; set; }
+    public Response ResponseInstance { get; set; }
 
     public DialogueScreen(InteractiveGue visual) : base(visual)
     {

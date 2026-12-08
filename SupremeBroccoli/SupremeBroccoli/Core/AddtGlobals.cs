@@ -1,4 +1,6 @@
-﻿using JairLib.QuestCore;
+﻿using Gum.Forms.Controls;
+using JairLib;
+using JairLib.QuestCore;
 using SupremeBroccoli.Components.Controls;
 using SupremeBroccoli.Screens;
 using System;
@@ -13,8 +15,10 @@ namespace SupremeBroccoli.Core
     {
         public static List<Gum.GueDeriving.TextRuntime> ResponseRuntimesAsList = new List<Gum.GueDeriving.TextRuntime>();
 
-        internal static StackPanel ClearResponses(DialogPrompt _dialog, DialogueScreen dialogueScreen)
+        internal static Gum.Forms.Controls.StackPanel ClearResponses(DialogPrompt _dialog, DialogueScreen dialogueScreen)
         {
+            if (_dialog.Responses == null)
+                return dialogueScreen.ResponseInstance.StackPanel;
             if (dialogueScreen.IsFocused)
                 return dialogueScreen.ResponseInstance.StackPanel;
 
@@ -31,6 +35,15 @@ namespace SupremeBroccoli.Core
             }
 
             return dialogueScreen.ResponseInstance.StackPanel;
+        }
+
+        internal static PlayerState ResetStateViaScreen(DialogueScreen dialogueScreen)
+        {
+            if (dialogueScreen.IsEnabled)
+                return PlayerState.InCommunication;
+            else if (!dialogueScreen.IsEnabled && RpgPlayer.PlayerOverworld.state != PlayerState.Walking)
+                return PlayerState.Waiting;
+            return RpgPlayer.PlayerOverworld.state;
         }
     }
 }

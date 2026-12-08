@@ -18,7 +18,6 @@ namespace SupremeBroccoli.Screens
             this.DialogueBox.TextInstance.Color = Color.White;
             this.DialogueBox.TextInstance.FontSize = 16;
             this.IsEnabled = false;
-
         }
         
     }
