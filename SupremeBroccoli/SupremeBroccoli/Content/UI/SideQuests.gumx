@@ -106,6 +106,7 @@
   <ComponentReference Name="Elements/VerticalLines" />
   <ComponentReference Name="NameplateComponent" />
   <ComponentReference Name="QuestOnBoard" />
+  <ComponentReference Name="Response" />
   <ComponentReference Name="Styles" />
   <StandardElementReference Name="Circle" />
   <StandardElementReference Name="Component" />

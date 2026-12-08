@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended.Content.Pipeline.Json;
 using MonoGame.Extended.Graphics;
+using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -21,7 +22,7 @@ namespace JairLib.QuestCore
             textureAtlas = Atlases.SetAtlas(textureAtlasId);
             texture = textureAtlas[textureValue];
             //color = Color.White;
-
+            CustomLayerDepth = Y / 10000f;
             NpcStates = NpcStates.Idle;
         }
         public KeyObjective(Texture2DAtlas specifiedAtlas) {
@@ -77,21 +78,23 @@ namespace JairLib.QuestCore
         public void Update(GameTime gameTime, PlayerOverworld player)
         {
             //shoutout dean ritter, using a dictionary makes this possible in the easiest way
-            if (PrerequisiteObjective == QuestList.None) 
+            if (player.rectangle.Intersects(rectangle)
+            && Globals.keyb.WasKeyPressed(Keys.E)
+            )
             {
-
-            }
-            else 
-            {
-                if (player.rectangle.Intersects(rectangle)
-                && Globals.keyb.WasKeyPressed(Keys.E)
-                )
-                {
-                    //Debug.WriteLine(this.objectiveTitle);
-                    IsCompletedFlag = true;
-                }
+                Debug.WriteLine("this.objectiveTitle");
+                IsCompletedFlag = true;
             }
 
+            //if (PrerequisiteObjective == QuestList.None) 
+            //{
+
+            //}
+            //else 
+            //{
+            //}
+
+            //animate while speaking to
             if (NpcStates == NpcStates.Idle)
             {
                 CurrentAnimation = Animations[0];
@@ -102,7 +105,7 @@ namespace JairLib.QuestCore
                 CurrentAnimation = Animations[1];
             }
             
-            CurrentAnimation.Depth = Collider2d.Y / 10000f;
+            CurrentAnimation.Depth = (Collider2d.Y / 10000f) + .05f;
 
             if (CurrentAnimation.Depth < .005f)
                 CurrentAnimation.Depth = .005f;
@@ -222,13 +225,12 @@ namespace JairLib.QuestCore
             //Rectangle shadowRectangle = new Rectangle(shadowPosition.X, shadowPosition.Y, rectangle.Width, re);
 
 
-            
-            
             var tempShadowColor = new Color(1f, 1f, 1f, .5f);
             //_spriteBatch.DrawPolygon(shadowPosition, CreateCircle(radius, sides), color, thickness, layerDepth);
             _spriteBatch.Draw(Globals.shadow, Collider2d, Color.White);
             //_spriteBatch.DrawEllipse(shadowPosition, shadowScale, 16, tempShadowColor);
             //_spriteBatch.DrawCircle(shadowPosition, 5f, 60, tempShadowColor);
+            CurrentAnimation.Depth = CustomLayerDepth + .5f;
             _spriteBatch.Draw(CurrentAnimation, position, 0, scale);
 
             //{

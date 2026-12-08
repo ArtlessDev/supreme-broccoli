@@ -108,6 +108,11 @@ public class BasePlayer : AnyObject, QuestCore.IStats
         spriteBatch.Draw(shaderTexture, position, null, Color.White, rotation, origin, scale, SpriteEffects.None, 0f);
 
     }
+
+    public void SetState(PlayerState _newState)
+    {
+        this.state = _newState;
+    }
 }
 
 #region platformer controller

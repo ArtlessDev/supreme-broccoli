@@ -16,7 +16,7 @@
       <Value xsi:type="xsd:boolean">true</Value>
     </Variable>
     <Variable Type="bool" Name="DialogueBox.IsRenderTarget" SetsValue="true">
-      <Value xsi:type="xsd:boolean">false</Value>
+      <Value xsi:type="xsd:boolean">true</Value>
     </Variable>
     <Variable Type="float" Name="DialogueBox.Width" SetsValue="true">
       <Value xsi:type="xsd:float">80</Value>
@@ -54,8 +54,24 @@
     <Variable Type="PositionUnitType" Name="NameplateComponentInstance.YUnits" SetsValue="true">
       <Value xsi:type="xsd:int">3</Value>
     </Variable>
+    <Variable Type="float" Name="ResponseInstance.Width" SetsValue="true">
+      <Value xsi:type="xsd:float">400</Value>
+    </Variable>
+    <Variable Type="float" Name="ResponseInstance.X" SetsValue="true">
+      <Value xsi:type="xsd:float">75</Value>
+    </Variable>
+    <Variable Type="PositionUnitType" Name="ResponseInstance.XUnits" SetsValue="true">
+      <Value xsi:type="xsd:int">2</Value>
+    </Variable>
+    <Variable Type="float" Name="ResponseInstance.Y" SetsValue="true">
+      <Value xsi:type="xsd:float">75</Value>
+    </Variable>
+    <Variable Type="PositionUnitType" Name="ResponseInstance.YUnits" SetsValue="true">
+      <Value xsi:type="xsd:int">3</Value>
+    </Variable>
   </State>
   <Instance Name="DialogueBox" BaseType="Controls/DialogBox" />
   <Instance Name="NameplateComponentInstance" BaseType="NameplateComponent" />
+  <Instance Name="ResponseInstance" BaseType="Response" />
   <Behaviors />
 </ScreenSave>

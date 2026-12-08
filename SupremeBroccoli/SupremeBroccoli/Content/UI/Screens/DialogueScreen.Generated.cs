@@ -42,6 +42,7 @@ partial class DialogueScreen : global::Gum.Forms.Controls.FrameworkElement
     }
     public DialogBox DialogueBox { get; protected set; }
     public NameplateComponent NameplateComponentInstance { get; protected set; }
+    public Response ResponseInstance { get; protected set; }
 
     public DialogueScreen(InteractiveGue visual) : base(visual)
     {
@@ -64,16 +65,20 @@ partial class DialogueScreen : global::Gum.Forms.Controls.FrameworkElement
         DialogueBox.Name = "DialogueBox";
         NameplateComponentInstance = new SupremeBroccoli.Components.NameplateComponent();
         NameplateComponentInstance.Name = "NameplateComponentInstance";
+        ResponseInstance = new SupremeBroccoli.Components.Response();
+        ResponseInstance.Name = "ResponseInstance";
     }
     protected virtual void InitializeInstancesFromVisual()
     {
         DialogueBox = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<DialogBox>(this.Visual,"DialogueBox");
         NameplateComponentInstance = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<NameplateComponent>(this.Visual,"NameplateComponentInstance");
+        ResponseInstance = global::Gum.Forms.GraphicalUiElementFormsExtensions.FindFormsControl<Response>(this.Visual,"ResponseInstance");
     }
     protected virtual void AssignParents()
     {
         this.AddChild(DialogueBox);
         this.AddChild(NameplateComponentInstance);
+        this.AddChild(ResponseInstance);
     }
     protected virtual void ApplyDefaultVariables()
     {
@@ -83,6 +88,7 @@ partial class DialogueScreen : global::Gum.Forms.Controls.FrameworkElement
         this.Visual.HeightUnits = global::Gum.DataTypes.DimensionUnitType.RelativeToParent;
         this.DialogueBox.Visual.Height = 15f;
         this.DialogueBox.Visual.HeightUnits = global::Gum.DataTypes.DimensionUnitType.PercentageOfParent;
+        //this.DialogueBox.Visual.IsRenderTarget = true;
         this.DialogueBox.Visual.Width = 80f;
         this.DialogueBox.Visual.WidthUnits = global::Gum.DataTypes.DimensionUnitType.PercentageOfParent;
         this.DialogueBox.Visual.X = 50f;
@@ -97,6 +103,12 @@ partial class DialogueScreen : global::Gum.Forms.Controls.FrameworkElement
         this.NameplateComponentInstance.Visual.XUnits = global::Gum.Converters.GeneralUnitType.Percentage;
         this.NameplateComponentInstance.Visual.Y = 75f;
         this.NameplateComponentInstance.Visual.YUnits = global::Gum.Converters.GeneralUnitType.Percentage;
+
+        this.ResponseInstance.Visual.Width = 400f;
+        this.ResponseInstance.Visual.X = 75f;
+        this.ResponseInstance.Visual.XUnits = global::Gum.Converters.GeneralUnitType.Percentage;
+        this.ResponseInstance.Visual.Y = 75f;
+        this.ResponseInstance.Visual.YUnits = global::Gum.Converters.GeneralUnitType.Percentage;
 
     }
     partial void CustomInitialize();

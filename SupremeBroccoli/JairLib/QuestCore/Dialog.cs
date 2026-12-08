@@ -23,6 +23,19 @@ namespace JairLib.QuestCore
             }
             return _someStupidString;
         }
+
+        public bool HasResponses() => this.Responses != null;
+        public static Gum.GueDeriving.TextRuntime AddTextRuntimes(DialogResponse _responses)
+        {
+            
+            Gum.GueDeriving.TextRuntime line = new Gum.GueDeriving.TextRuntime()
+            {
+                Text = $"{_responses.Text}"
+            };
+
+            return line;
+        }
+
     }
     public class DialogResponse()
     {

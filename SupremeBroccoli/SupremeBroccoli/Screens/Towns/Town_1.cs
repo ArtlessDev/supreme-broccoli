@@ -1,4 +1,6 @@
 ﻿using Gum.Forms.Controls;
+using Gum.Forms.Controls.Games;
+using Gum.Forms.DefaultVisuals.V3;
 using JairLib;
 using JairLib.QuestCore;
 using JairLib.TileGenerators;
@@ -8,6 +10,8 @@ using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.Screens.Transitions;
+using RenderingLibrary;
+using RenderingLibrary.Math.Geometry;
 using SupremeBroccoli.Components;
 using SupremeBroccoli.Core;
 using System.Linq;
@@ -129,9 +133,6 @@ namespace SupremeBroccoli.Screens.Towns
             town_1_quest.DrawCurrentQuestObjective(Game._spriteBatch, RpgPlayer.PlayerOverworld);
             town_1_quest_2.DrawCurrentQuestObjective(Game._spriteBatch, RpgPlayer.PlayerOverworld);
 
-            if (stupidFlag)
-                Game._spriteBatch.DrawString(Globals.font, stupidstring, Vector2.One, Color.White);
-
             QuestBoardObjectInstance.Draw(Game._spriteBatch);
             //player shadow
             //RpgPlayer.PlayerOverworld.Draw(Game._spriteBatch, Color.Black);
@@ -140,8 +141,6 @@ namespace SupremeBroccoli.Screens.Towns
             Game._spriteBatch.End();
             Game.GumUI.Draw();
         }
-        bool stupidFlag = false;
-        string stupidstring = "nothin";
         public override void Update(GameTime gameTime)
         {
             Globals.Update(gameTime);
@@ -154,7 +153,7 @@ namespace SupremeBroccoli.Screens.Towns
             }
             RpgPlayer.PlayerOverworld.Update(gameTime, mapTopLayer, mapBlockerLayer);
             mapBottomLayer.Update(gameTime, MapLayer.Background);
-            mapTopLayer.Update(gameTime, MapLayer.Foreground);
+            mapTopLayer.Update(gameTime, MapLayer.Middleground);
 
             town_1_gui.update(gameTime);
 
@@ -163,24 +162,35 @@ namespace SupremeBroccoli.Screens.Towns
 
             foreach (var t in RpgPlayer.CurrentQuest.KvpQuests.Values)
             {
+                if (!t.isPlayerInteracting())
+                    continue;
+
                 t.AssignNpcState(town_1_gui);
                 t.Update(gameTime, RpgPlayer.PlayerOverworld);
                 var currDialogIndex = t.CurrentDialogIndex;
 
                 if (t.isPlayerInteracting())
                 {
-                    OpenGumUI( t, gameTime);
+                    OpenGumUI( t, gameTime); //occurs once
+                    RpgPlayer.PlayerOverworld.SetState(PlayerState.InCommunication);
+
+                    if (t.Dialog[currDialogIndex].HasResponses())
+                    {
+                        foreach (var response in t.Dialog[currDialogIndex].Responses)
+                        {
+                            AddtGlobals.ResponseRuntimesAsList.Clear();
+                            dialogueScreen.ResponseInstance.StackPanel.AddChild(DialogPrompt.AddTextRuntimes(response));
+                            AddtGlobals.ResponseRuntimesAsList.Add(DialogPrompt.AddTextRuntimes(response));
+                            //dialogueScreen.ResponseInstance.StackPanel.AddChild(t.Dialog[currDialogIndex].AddTextRuntimes(response));
+                        }
+                        //DialogBox dialogBox = ;
+                    }
+
+                    AddtGlobals.ClearResponses(t.Dialog[currDialogIndex], dialogueScreen);
+                    //dialogueScreen.DialogueBox.OnLoseFocus();
+
                 }
 
-                if (t.Dialog[currDialogIndex].Responses != null)
-                {
-                    stupidFlag = true;
-                    stupidstring = t.Dialog[currDialogIndex].ResponsesAsString(stupidstring);
-                }
-                else
-                {
-                    stupidFlag = false;
-                }
 
                 if (t.rectangle.Intersects(RpgPlayer.PlayerOverworld.interactionBox) && dialogueScreen.IsEnabled)
                     t.CurrentAnimation.Update(gameTime);
@@ -202,8 +212,7 @@ namespace SupremeBroccoli.Screens.Towns
             
             if (!_ko.isPlayerInteracting())
                 return;
-
-            playerctx.interactWithBox();
+            //playerctx.interactWithBox();
 
             if (!dialogueScreen.IsEnabled)
             {
@@ -215,10 +224,13 @@ namespace SupremeBroccoli.Screens.Towns
             }
             else
             {
-                dialogueScreen.DialogueBox.Close();
+                
                 dialogueScreen.IsFocused = false;
                 dialogueScreen.IsEnabled = false;
+                dialogueScreen.ResponseInstance.StackPanel = new();
+                dialogueScreen.DialogueBox.Close();
                 dialogueScreen.RemoveFromRoot();
+
             }
 
             return;
